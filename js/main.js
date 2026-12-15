@@ -18,7 +18,8 @@ const en = {
   r5:'Artificial Intelligence (AI)', r6:'Computers & Information Student', edu:'Education',
   d1:'Writing code and turning ideas into working solutions.', d2:'Designing and building software and apps.',
   d3:'Editing video into engaging content.', d4:'Focused on protecting systems and data.',
-  d5:'Exploring and applying AI technologies.'
+  d5:'Exploring and applying AI technologies.',
+  who:'Who is BeDo?', say1:'I build software', say2:'and edit video', idea:'Got an idea? Message me on any of these.'
 };
 const ui = {
   ar:{ empty:'مشروع قريبًا', hint:'المكان ده لسه فاضي', open:'افتح المشروع' },
@@ -65,24 +66,19 @@ function renderProjects() {
   });
 }
 
-/* تأثير الكتابة */
-let timer;
-function type() {
-  clearTimeout(timer);
+/* الشرايط المتحركة */
+function bands() {
   const dict = lang === 'ar' ? ar : en;
-  const words = ['r1','r2','r3','r4','r5'].map(k => dict[k]);
-  const out = $('#typed');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { out.textContent = words[0]; return; }
-  let w = 0, i = 0, del = false;
-  (function tick() {
-    const word = words[w];
-    i += del ? -1 : 1;
-    out.textContent = word.slice(0, i);
-    let wait = del ? 35 : 70;
-    if (!del && i === word.length) { del = true; wait = 1400; }
-    else if (del && i === 0) { del = false; w = (w + 1) % words.length; wait = 250; }
-    timer = setTimeout(tick, wait);
-  })();
+  const items = ['r1','r2','r3','r4','r5'].map(k => dict[k]);
+  $$('.track').forEach(t => {
+    t.textContent = '';
+    /* نسختين متطابقتين عشان الحركة تلف من غير قطع */
+    [...items, ...items, ...items, ...items].forEach(text => {
+      const s = document.createElement('span');
+      s.textContent = text;
+      t.append(s);
+    });
+  });
 }
 
 function apply() {
@@ -92,7 +88,7 @@ function apply() {
   $$('[data-i18n]').forEach(el => el.textContent = dict[el.dataset.i18n]);
   $('#lang').textContent = lang === 'ar' ? 'EN' : 'ع';
   renderProjects();
-  type();
+  bands();
 }
 
 $('#lang').onclick = () => {
@@ -109,13 +105,18 @@ menu.onclick = e => { if (e.target.closest('a')) setMenu(false); };
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('show'); reveal.unobserve(e.target); }
-  }), { threshold: .08 });
-  $$('.reveal').forEach(s => reveal.observe(s));
+  }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.reveal, .steps li').forEach(s => reveal.observe(s));
   const spy = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) $$('#menu a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main section').forEach(s => spy.observe(s));
-} else $$('.reveal').forEach(s => s.classList.add('show'));
+} else $$('.reveal, .steps li').forEach(s => s.classList.add('show'));
+
+$('#theme').onclick = () => {
+  const dark = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+};
 
 $('#year').textContent = new Date().getFullYear();
 apply();
@@ -126,11 +127,3 @@ addEventListener('keydown', e => { if (e.key === 'Escape') $('#skip').click(); }
 /* لو المستخدم فتح رابط قسم معين (#contact) متعرضش الدخلة */
 if (location.hash && location.hash !== '#home') $('#skip').click();
 
-/* ===== Parallax بالماوس أو الصباع ===== */
-const hero = $('.hero');
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  hero.addEventListener('pointermove', e => {
-    hero.style.setProperty('--x', (e.clientX / innerWidth - .5) * 2);
-    hero.style.setProperty('--y', (e.clientY / hero.offsetHeight - .5) * 2);
-  }, { passive: true });
-}

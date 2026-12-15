@@ -8,28 +8,36 @@
 <meta property="og:title" content="BeDo | Abdelrahman Mahmoud">
 <meta property="og:description" content="Developer · Video Editor · Cybersecurity · AI">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#05080d">
+<meta name="theme-color" content="#f3efe9">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Orbitron:wght@400;600;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="glitch" data-text="BeDo" dir="ltr">BeDo</div></div>
+<div id="intro" aria-hidden="true">
+  <div class="loader" dir="ltr">
+    <svg viewBox="0 0 120 80"><path pathLength="1" d="M36 12 6 40l30 28 8-9-21-19 21-19zM84 12l30 28-30 28-8-9 21-19-21-19zM66 6h12L54 74H42z"/></svg>
+    <div class="word"><span>B</span><span>e</span><span>D</span><span>o</span></div>
+    <small>DEVELOPER · VIDEO EDITOR</small>
+  </div>
+</div>
 <button id="skip" type="button" dir="ltr">Skip ›</button>
+
 <header class="nav">
-  <a class="logo" href="#home" dir="ltr">BeDo</a>
-  <nav id="menu">
+  <a class="pill logo" href="#home" dir="ltr">BeDo</a>
+  <nav id="menu" class="pill">
     <a href="#home" data-i18n="home">الرئيسية</a>
     <a href="#about" data-i18n="about">عني</a>
     <a href="#skills" data-i18n="skills">مهاراتي</a>
     <a href="#work" data-i18n="work">أعمالي</a>
     <a href="#contact" data-i18n="contact">تواصل معي</a>
   </nav>
-  <div class="actions">
+  <div class="actions pill">
+    <button id="theme" type="button" aria-label="Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
     <button id="lang" type="button" aria-label="Switch language">EN</button>
     <button id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   </div>
@@ -37,72 +45,71 @@
 
 <main>
 <section id="home" class="hero">
-  <div class="backdrop"></div>
-  <div class="stage">
-    <div class="layer bg"><img src="assets/img/hero-bg.jpg" alt=""></div>
-    <h1 class="brand" dir="ltr">BeDo</h1>
-    <div class="layer person"><img src="assets/img/person.webp" alt="عبدالرحمن محمود"></div>
+  <h1 class="brand" dir="ltr">BeDo</h1>
+  <div class="rail">
+
+     <a href="https://www.instagram.com/________abdelrahman_________" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+     <a href="https://www.facebook.com/share/153WTpRwK6E/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+     <a href="https://wa.me/qr/GVDKSPPLME5TB1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+     <a href="https://www.linkedin.com/in/abdelrahman-mahmoud-0313492a6" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+     <a href="https://t.me/Xx_Amk_Bedo_xX" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
   </div>
-  <div class="intro-text">
+  <p class="say one"><span data-i18n="say1">ببني البرامج</span></p>
+  <p class="say two"><span data-i18n="say2">وبمنتج الفيديو</span></p>
+  <div class="band tilted" aria-hidden="true" dir="ltr"><div class="track"></div></div>
+  <img class="me" src="assets/img/person-hero.webp" alt="عبدالرحمن محمود" width="305" height="625">
+  <div class="about-me">
     <h2 data-i18n="name">عبدالرحمن محمود</h2>
-    <p class="typing"><span id="typed"></span><b aria-hidden="true">_</b></p>
     <div class="cta">
+      <a class="btn solid" href="#contact" data-i18n="contact">تواصل معي</a>
       <a class="btn solid" href="#work" data-i18n="seeWork">شوف أعمالي</a>
-      <a class="btn" href="#contact" data-i18n="contact">تواصل معي</a>
     </div>
   </div>
+  <div class="band flat" aria-hidden="true" dir="ltr"><div class="track"></div></div>
 </section>
 
-<section id="about" class="reveal">
-  <h3 data-i18n="about">عني</h3>
+<section id="about">
+  <h3 class="reveal" data-i18n="who">مين هو BeDo؟</h3>
   <div class="about">
-    <figure class="photo">
-      <div class="empty"><i class="fa-regular fa-image"></i><span data-i18n="photo">مكان صورتك</span><code dir="ltr">assets/img/profile.jpg</code></div>
-      <img src="assets/img/profile.jpg" alt="Abdelrahman Mahmoud" onerror="this.remove()">
-    </figure>
-    <div>
+    <img class="round reveal" src="assets/img/profile.jpg" alt="Abdelrahman Mahmoud" loading="lazy">
+    <div class="box reveal">
       <p data-i18n="bio">أنا عبدالرحمن محمود، وشهرتي BeDo. مبرمج ومطور وطالب في كلية حاسبات ومعلومات، ومهتم بالأمن السيبراني والذكاء الاصطناعي، وكمان بشتغل مونتاج.</p>
-      <ul class="chips">
-        <li data-i18n="r1">مبرمج ومطور</li>
-        <li data-i18n="r2">مطور برامج</li>
-        <li data-i18n="r3">مونتير</li>
-        <li data-i18n="r4">أمن سيبراني</li>
-        <li data-i18n="r5">ذكاء اصطناعي (AI)</li>
-        <li data-i18n="r6">طالب في كلية حاسبات ومعلومات</li>
-      </ul>
+      <ul class="chips"><li data-i18n="r6">طالب في كلية حاسبات ومعلومات</li></ul>
     </div>
   </div>
-  <div class="gallery">
+  <div class="gallery reveal">
     <img src="assets/img/photo-2.jpg" alt="Abdelrahman Mahmoud" loading="lazy" width="960" height="1280">
     <img src="assets/img/photo-3.jpg" alt="Abdelrahman Mahmoud" loading="lazy" width="1280" height="720">
   </div>
 </section>
 
-<section id="skills" class="reveal">
-  <h3 data-i18n="skills">مهاراتي</h3>
-  <div class="grid">
-    <article class="card"><i class="fa-solid fa-code"></i><h4 data-i18n="r1">مبرمج ومطور</h4><p data-i18n="d1">كتابة الكود وتحويل الأفكار لحلول شغالة.</p></article>
-    <article class="card"><i class="fa-solid fa-laptop-code"></i><h4 data-i18n="r2">مطور برامج</h4><p data-i18n="d2">تصميم وبناء البرامج والتطبيقات.</p></article>
-    <article class="card"><i class="fa-solid fa-film"></i><h4 data-i18n="r3">مونتير</h4><p data-i18n="d3">مونتاج الفيديو وترتيب المحتوى بشكل جذاب.</p></article>
-    <article class="card"><i class="fa-solid fa-shield-halved"></i><h4 data-i18n="r4">أمن سيبراني</h4><p data-i18n="d4">الاهتمام بحماية الأنظمة والبيانات.</p></article>
-    <article class="card"><i class="fa-solid fa-brain"></i><h4 data-i18n="r5">ذكاء اصطناعي (AI)</h4><p data-i18n="d5">استكشاف وتطبيق تقنيات الذكاء الاصطناعي.</p></article>
-    <article class="card"><i class="fa-solid fa-graduation-cap"></i><h4 data-i18n="edu">الدراسة</h4><p data-i18n="r6">طالب في كلية حاسبات ومعلومات</p></article>
-  </div>
+<section id="skills">
+  <h3 class="reveal" data-i18n="skills">مهاراتي</h3>
+  <ol class="steps">
+    <li><b>01</b><div><h4 data-i18n="r1">مبرمج ومطور</h4><p data-i18n="d1">كتابة الكود وتحويل الأفكار لحلول شغالة.</p></div></li>
+    <li><b>02</b><div><h4 data-i18n="r2">مطور برامج</h4><p data-i18n="d2">تصميم وبناء البرامج والتطبيقات.</p></div></li>
+    <li><b>03</b><div><h4 data-i18n="r3">مونتير</h4><p data-i18n="d3">مونتاج الفيديو وترتيب المحتوى بشكل جذاب.</p></div></li>
+    <li><b>04</b><div><h4 data-i18n="r4">أمن سيبراني</h4><p data-i18n="d4">الاهتمام بحماية الأنظمة والبيانات.</p></div></li>
+    <li><b>05</b><div><h4 data-i18n="r5">ذكاء اصطناعي (AI)</h4><p data-i18n="d5">استكشاف وتطبيق تقنيات الذكاء الاصطناعي.</p></div></li>
+  </ol>
 </section>
 
-<section id="work" class="reveal">
-  <h3 data-i18n="work">أعمالي</h3>
-  <div class="grid" id="projects"></div>
+<section id="work">
+  <h3 class="reveal" data-i18n="work">أعمالي</h3>
+  <div class="grid reveal" id="projects"></div>
 </section>
 
-<section id="contact" class="reveal">
-  <h3 data-i18n="contact">تواصل معي</h3>
-  <div class="socials">
+<section id="contact">
+  <div class="talk reveal">
+    <h3 data-i18n="contact">تواصل معي</h3>
+    <p data-i18n="idea">عندك فكرة؟ ابعتلي على أي حساب من دول.</p>
+    <div class="socials">
     <a class="btn" href="https://www.instagram.com/________abdelrahman_________" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i><span>Instagram</span></a>
     <a class="btn" href="https://www.facebook.com/share/153WTpRwK6E/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i><span>Facebook</span></a>
     <a class="btn" href="https://wa.me/qr/GVDKSPPLME5TB1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a>
     <a class="btn" href="https://www.linkedin.com/in/abdelrahman-mahmoud-0313492a6" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></a>
     <a class="btn" href="https://t.me/Xx_Amk_Bedo_xX" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i><span>Telegram</span></a>
+    </div>
   </div>
 </section>
 </main>
